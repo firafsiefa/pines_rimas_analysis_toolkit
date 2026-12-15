@@ -2637,7 +2637,7 @@ def get_avg_block_stddev(lc_df):
     block_stds = np.array(block_stds)
     return np.mean(block_stds)
 
-def weighted_lightcurve_FF(short_name, filter='J', phot_type='aper', convergence_threshold=1e-9, mode='night', n_sig_refs=5, sigma_clip_threshold=4., max_iterations=200, use_pwv=False, red_stars_only=False, blue_stars_only=False, high_correlation_refs=False, force_output_path='', bin_mins=0.0, linear_baseline=False, quadratic_baseline=False, transit_start=0.0, transit_end=0.0, time_threshold=0.1, distance_weight_alpha=0.0):
+def weighted_lightcurve_FF(short_name, filter='J', phot_type='aper', convergence_threshold=1e-9, mode='night', n_sig_refs=5, sigma_clip_threshold=4., max_iterations=200, use_pwv=False, exclude_stars=None, red_stars_only=False, blue_stars_only=False, high_correlation_refs=False, force_output_path='', bin_mins=0.0, linear_baseline=False, quadratic_baseline=False, transit_start=0.0, transit_end=0.0, time_threshold=0.1, distance_weight_alpha=0.0):
     """Creates a corrected light curve for the target using a weighted mean of reference star fluxes. 
 
     :param short_name: short name of the target
@@ -2881,10 +2881,14 @@ def weighted_lightcurve_FF(short_name, filter='J', phot_type='aper', convergence
         df.columns = df.keys().str.strip()
 
         no_ref = []
-        for i in range(len(ref_names)):
-            r = ref_names[i]
+        for j in range(len(ref_names)):
+            r = ref_names[j]
             if r+' Flux' not in list(df.columns):
-                no_ref.append(i)
+                no_ref.append(j)
+
+        if exclude_stars is not None:
+            for j in range(len(exclude_stars)):
+                no_ref.append(np.where(ref_names == exclude_stars[j])[0][0])    
 
         ref_names = np.delete(ref_names, no_ref)
         num_refs = len(ref_names)
