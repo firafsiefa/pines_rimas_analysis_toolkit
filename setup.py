@@ -15,7 +15,7 @@ setuptools.setup(
     license='BU',
     packages=['pines_rimas_analysis_toolkit'],
     install_requires=['julian', 'astropy', 'numpy', 'matplotlib',
-'pandas', 'pysftp', 'natsort', 'scipy',
+'pandas', 'natsort', 'scipy',
 'imageio', 'netCDF4', 'bs4', 'wget',
 'photutils', 'progressbar', 'reportlab', 
 'astroquery', 'scikit-learn', 'batman', 'celerite', 'emcee', 'corner'],
