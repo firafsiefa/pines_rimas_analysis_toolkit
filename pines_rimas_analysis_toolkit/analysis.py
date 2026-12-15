@@ -3175,15 +3175,19 @@ def weighted_lightcurve_FF(short_name, filter='J', phot_type='aper', convergence
                     norm_flux_without_k = np.resize(norm_flux[:, indices], (num_frames, num_refs-1))
                     norm_err_without_k = np.resize(norm_err[:, indices], (num_frames, num_refs-1))
 
-                    #Generate weights based on reference distances from the k'th ref star
-                    target_ref_x = ref_source_x[k]
-                    target_ref_y = ref_source_y[k]
-                    other_ref_x = ref_source_x[indices]
-                    other_ref_y = ref_source_y[indices]
-                    distances = np.sqrt((target_ref_x-other_ref_x)**2+(target_ref_y-other_ref_y)**2)
-                    max_distance = np.max(distances)
-                    distance_weights = 1/(1+(distance_weight_alpha*distances/max_distance)**2)
-                    distance_weights = distance_weights/np.sum(distance_weights) #Normalize
+                    if len(ref_source_x) != 1:
+                        #Generate weights based on reference distances from the k'th ref star
+                        target_ref_x = ref_source_x[k]
+                        target_ref_y = ref_source_y[k]
+                        other_ref_x = ref_source_x[indices]
+                        other_ref_y = ref_source_y[indices]
+                        distances = np.sqrt((target_ref_x-other_ref_x)**2+(target_ref_y-other_ref_y)**2)
+                        max_distance = np.max(distances)
+                        distance_weights = 1/(1+(distance_weight_alpha*distances/max_distance)**2)
+                        distance_weights = distance_weights/np.sum(distance_weights) #Normalize
+                    
+                    else:
+                        distance_weights = [1]
 
                     flux_weights = np.nanmean(1/norm_err_without_k**2, axis=0)/np.nansum(np.nanmean(1/norm_err_without_k**2, axis=0))
                     total_weights = distance_weights * flux_weights
