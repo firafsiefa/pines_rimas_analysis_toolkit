@@ -2799,20 +2799,16 @@ def weighted_lightcurve_FF(short_name, filter='J', phot_type='aper', convergence
     ref_names = source_names[1:]
     num_refs = len(ref_names)
 
-    no_ref = []
-    for j in range(len(ref_names)):
-        r = ref_names[j]
-        if r+' Flux' not in list(df.columns):
-            no_ref.append(j)
-
+    
+    remove = []
     if exclude_stars is not None:
         for j in range(len(exclude_stars)):
-            no_ref.append(np.where(ref_names == exclude_stars[j])[0][0])    
+            remove.append(np.where(ref_names == exclude_stars[j])[0][0])    
 
-    ref_names = np.delete(ref_names, no_ref)
+    ref_names = np.delete(ref_names, remove)
     num_refs = len(ref_names)
-    ref_source_x = np.delete(ref_source_x, no_ref)
-    ref_source_y = np.delete(ref_source_y, no_ref)
+    ref_source_x = np.delete(ref_source_x, remove)
+    ref_source_y = np.delete(ref_source_y, remove)
 
     if red_stars_only and blue_stars_only:
         raise ValueError(
@@ -2895,6 +2891,18 @@ def weighted_lightcurve_FF(short_name, filter='J', phot_type='aper', convergence
 
         df = pd.read_csv(phot_file)[~np.isnan(pd.to_numeric(centroid_df1[short_name+' Image X'], errors='coerce'))].reset_index(drop=True)
         df.columns = df.keys().str.strip()
+
+        no_ref = []
+        for j in range(len(ref_names)):
+            r = ref_names[j]
+            if r+' Flux' not in list(df.columns):
+                no_ref.append(j)
+
+        ref_names = np.delete(ref_names, no_ref)
+        num_refs = len(ref_names)
+        ref_source_x = np.delete(ref_source_x, no_ref)
+        ref_source_y = np.delete(ref_source_y, no_ref)
+
 
         #Restrict arrays to filter_inds
         full_times = np.array(df['Time BJD TDB'])
