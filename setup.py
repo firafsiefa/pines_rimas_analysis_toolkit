@@ -17,7 +17,6 @@ setuptools.setup(
     install_requires=['julian', 'astropy', 'numpy', 'matplotlib',
 'pandas', 'pysftp', 'natsort', 'scipy',
 'imageio', 'netCDF4', 'bs4', 'wget',
-'photutils', 'paramiko < 3.0.0',
-'progressbar', 'reportlab', 
+'photutils', 'progressbar', 'reportlab', 
 'astroquery', 'scikit-learn', 'batman', 'celerite', 'emcee', 'corner'],
 )
