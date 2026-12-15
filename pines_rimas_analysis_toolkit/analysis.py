@@ -3175,7 +3175,7 @@ def weighted_lightcurve_FF(short_name, filter='J', phot_type='aper', convergence
                     norm_flux_without_k = np.resize(norm_flux[:, indices], (num_frames, num_refs-1))
                     norm_err_without_k = np.resize(norm_err[:, indices], (num_frames, num_refs-1))
 
-                    if len(ref_source_x) != 1:
+                    if len(num_refs) != 1:
                         #Generate weights based on reference distances from the k'th ref star
                         target_ref_x = ref_source_x[k]
                         target_ref_y = ref_source_y[k]
