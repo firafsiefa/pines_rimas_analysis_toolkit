@@ -3537,7 +3537,7 @@ def corr_target_plot_FF(weighted_lc_path, mode='night', bin_mins=0.0, force_y_li
             corr_targ_flux_plot = corr_targ_flux_plot[non_nan_inds]
             block_plot = block_plot[non_nan_inds]
             #sig = sigma_clipping
-            v, l, h = sigmaclip(corr_targ_flux_plot, 2, 2)
+            v, l, h = sigmaclip(corr_targ_flux_plot, 3.5, 3.5)
             clip_inds = np.where((corr_targ_flux_plot > l) & (corr_targ_flux_plot < h))[0]
             times_plot = times_plot[clip_inds]
             corr_targ_flux_plot = corr_targ_flux_plot[clip_inds]
