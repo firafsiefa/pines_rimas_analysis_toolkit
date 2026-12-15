@@ -2795,6 +2795,25 @@ def weighted_lightcurve_FF(short_name, filter='J', phot_type='aper', convergence
     ref_source_x = source_x[1:]
     ref_source_y = source_y[1:]
 
+    source_names = np.array(source_df['Name'])
+    ref_names = source_names[1:]
+    num_refs = len(ref_names)
+
+    no_ref = []
+    for j in range(len(ref_names)):
+        r = ref_names[j]
+        if r+' Flux' not in list(df.columns):
+            no_ref.append(j)
+
+    if exclude_stars is not None:
+        for j in range(len(exclude_stars)):
+            no_ref.append(np.where(ref_names == exclude_stars[j])[0][0])    
+
+    ref_names = np.delete(ref_names, no_ref)
+    num_refs = len(ref_names)
+    ref_source_x = np.delete(ref_source_x, no_ref)
+    ref_source_y = np.delete(ref_source_y, no_ref)
+
     if red_stars_only and blue_stars_only:
         raise ValueError(
             'red_stars_only and blue_stars_only cannot both be True!')
@@ -2827,9 +2846,6 @@ def weighted_lightcurve_FF(short_name, filter='J', phot_type='aper', convergence
         # Reset the indices of the DataFrame.s
         source_df.reset_index(inplace=True, drop=True)
 
-    source_names = np.array(source_df['Name'])
-    ref_names = source_names[1:]
-    num_refs = len(ref_names)
 
     # Get centroids for regression.
     centroid_path = pines_path / ('Objects/'+short_name+'/sources/'+filter+'/target_and_references_centroids.csv')
@@ -2879,21 +2895,6 @@ def weighted_lightcurve_FF(short_name, filter='J', phot_type='aper', convergence
 
         df = pd.read_csv(phot_file)[~np.isnan(pd.to_numeric(centroid_df1[short_name+' Image X'], errors='coerce'))].reset_index(drop=True)
         df.columns = df.keys().str.strip()
-
-        no_ref = []
-        for j in range(len(ref_names)):
-            r = ref_names[j]
-            if r+' Flux' not in list(df.columns):
-                no_ref.append(j)
-
-        if exclude_stars is not None:
-            for j in range(len(exclude_stars)):
-                no_ref.append(np.where(ref_names == exclude_stars[j])[0][0])    
-
-        ref_names = np.delete(ref_names, no_ref)
-        num_refs = len(ref_names)
-        ref_source_x = np.delete(ref_source_x, no_ref)
-        ref_source_y = np.delete(ref_source_y, no_ref)
 
         #Restrict arrays to filter_inds
         full_times = np.array(df['Time BJD TDB'])
