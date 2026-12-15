@@ -3438,7 +3438,7 @@ def weighted_lightcurve_FF(short_name, filter='J', phot_type='aper', convergence
     return
 
 
-def corr_target_plot_FF(weighted_lc_path, mode='night', bin_mins=0.0, force_y_lim=(0.,0.), transit_dict={}, sigma_clipping=None, force_output_path='', fit_period=False, time_threshold=0.10):
+def corr_target_plot_FF(weighted_lc_path, mode='night', bin_mins=0.0, force_y_lim=(0.,0.), transit_dict={}, sigma_clipping=False, force_output_path='', fit_period=False, time_threshold=0.10):
     """Creates a plot of the target light curve using output from weighted_lightcurve.
 
     :param weighted_lc_path: path to weighted light curve csv
@@ -3531,13 +3531,13 @@ def corr_target_plot_FF(weighted_lc_path, mode='night', bin_mins=0.0, force_y_li
         elif num_nights > 1:
             ax = axis[i]
 
-        if sigma_clipping is not None:
+        if sigma_clipping:
             non_nan_inds = ~np.isnan(corr_targ_flux_plot)
             times_plot = times_plot[non_nan_inds]
             corr_targ_flux_plot = corr_targ_flux_plot[non_nan_inds]
             block_plot = block_plot[non_nan_inds]
-            sig = sigma_clipping
-            v, l, h = sigmaclip(corr_targ_flux_plot, sig, sig)
+            #sig = sigma_clipping
+            v, l, h = sigmaclip(corr_targ_flux_plot, 2, 2)
             clip_inds = np.where((corr_targ_flux_plot > l) & (corr_targ_flux_plot < h))[0]
             times_plot = times_plot[clip_inds]
             corr_targ_flux_plot = corr_targ_flux_plot[clip_inds]
